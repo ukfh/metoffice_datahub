@@ -10,8 +10,6 @@ with observations_long
                   , obs_datetime               date_time
                   , visibility                 value
              from processed.observations
-             where 1 = 1
-               and station_geohash = 'gcp76x'
 
              union all
              select cast(obs_datetime as date) dt
@@ -21,8 +19,7 @@ with observations_long
                   , obs_datetime               date_time
                   , temperature                value
              from processed.observations
-             where 1 = 1
-               and station_geohash = 'gcp76x'
+
              union all
              select cast(obs_datetime as date) dt
                   , station_geohash            name

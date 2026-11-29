@@ -1,12 +1,12 @@
 
 CREATE USER 'monitor'@'%' IDENTIFIED BY 'password';
 
-create database staging;
-create database processed;
+CREATE DATABASE STAGING;
+CREATE DATABASE PROCESSED;
 
-GRANT ALL PRIVILEGES ON staging.* TO 'monitor'@'%' WITH GRANT OPTION;
-GRANT ALL PRIVILEGES ON processed.* TO 'monitor'@'%' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON STAGING.* TO 'monitor'@'%' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON PROCESSED.* TO 'monitor'@'%' WITH GRANT OPTION;
 
-SET GLOBAL innodb_flush_log_at_trx_commit = 2;
+SET GLOBAL INNODB_FLUSH_LOG_AT_TRX_COMMIT = 2;
 
 GRANT SESSION_VARIABLES_ADMIN ON *.* TO 'monitor'@'%';
