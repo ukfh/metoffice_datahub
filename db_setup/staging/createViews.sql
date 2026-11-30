@@ -1,6 +1,6 @@
 --liquibase formatted sql
 
---changeset Uli Harder:staging-extract-observations logicalFilePath:db_setup/staging.sql runOnChange:true
+--changeset Uli Harder:staging-extract-observations runOnChange:true
 CREATE OR REPLACE VIEW extract_observations AS
 WITH observations AS (
     SELECT JSON_EXTRACT(o.observations, '$.report_date') AS report_date,
@@ -59,7 +59,7 @@ SELECT report_date AS report_date_str,
        CONCAT(datetime, '-', station_geohash) AS obs_key
 FROM input_for_table;
 
---changeset Uli Harder:staging-observations-long logicalFilePath:db_setup/staging.sql runOnChange:true
+--changeset Uli Harder:staging-observations-long runOnChange:true
 CREATE OR REPLACE VIEW observations_long AS
 WITH observations_long AS (
     SELECT CAST(obs_datetime AS DATE) AS dt,

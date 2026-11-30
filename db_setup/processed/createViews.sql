@@ -1,6 +1,6 @@
 --liquibase formatted sql
 
---changeset Uli Harder:processed-observations-long logicalFilePath:db_setup/processed.sql runOnChange:true
+--changeset Uli Harder:processed-observations-long runOnChange:true
 CREATE OR REPLACE VIEW observations_long AS
 WITH observations_long AS (
     SELECT CAST(obs_datetime AS DATE) AS dt,

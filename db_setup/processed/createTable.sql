@@ -1,6 +1,6 @@
 --liquibase formatted sql
 
---changeset Uli Harder:processed-observations logicalFilePath:db_setup/processed.sql
+--changeset Uli Harder:processed-observations
 CREATE TABLE IF NOT EXISTS observations
 (
     station_geohash   VARCHAR(10),

@@ -1,12 +1,12 @@
 --liquibase formatted sql
 
---changeset Uli Harder:staging-obs-tmp logicalFilePath:db_setup/staging.sql
+--changeset Uli Harder:staging-obs-tmp
 CREATE TABLE IF NOT EXISTS obs_tmp
 (
     observations JSON DEFAULT NULL
 );
 
---changeset Uli Harder:staging-observations logicalFilePath:db_setup/staging.sql
+--changeset Uli Harder:staging-observations
 CREATE TABLE IF NOT EXISTS observations
 (
     report_date_str   VARCHAR(40),
@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS observations
     obs_key           VARCHAR(100)
 );
 
---changeset Uli Harder:staging-weather-processed logicalFilePath:db_setup/staging.sql
+--changeset Uli Harder:staging-weather-processed
 CREATE TABLE IF NOT EXISTS weather_processed_t
 (
     I          VARCHAR(16),
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS weather_processed_t
     DT         DATE
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4;
 
---changeset Uli Harder:staging-internal-temperature-tmp logicalFilePath:db_setup/staging.sql
+--changeset Uli Harder:staging-internal-temperature-tmp
 CREATE TABLE IF NOT EXISTS internal_temperature_tmp
 (
     EPOCH            BIGINT UNSIGNED NOT NULL,
@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS internal_temperature_tmp
     REC_LOAD_EPOCH   BIGINT UNSIGNED NULL
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4;
 
---changeset Uli Harder:staging-internal-temperature logicalFilePath:db_setup/staging.sql
+--changeset Uli Harder:staging-internal-temperature
 CREATE TABLE IF NOT EXISTS internal_temperature
 (
     EPOCH            BIGINT UNSIGNED NOT NULL,
@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS internal_temperature
     PRIMARY KEY (EPOCH)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4;
 
---changeset Uli Harder:staging-smartmeter-tmp logicalFilePath:db_setup/staging.sql
+--changeset Uli Harder:staging-smartmeter-tmp
 CREATE TABLE IF NOT EXISTS smartmeter_tmp
 (
     DT                 CHAR(10) NOT NULL,
@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS smartmeter_tmp
     REC_LOAD_EPOCH     BIGINT UNSIGNED NULL
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4;
 
---changeset Uli Harder:staging-smartmeter logicalFilePath:db_setup/staging.sql
+--changeset Uli Harder:staging-smartmeter
 CREATE TABLE IF NOT EXISTS smartmeter
 (
     DT                 CHAR(10) NOT NULL,
