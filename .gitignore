@@ -10,3 +10,4 @@ R.Rproj
 files_org
 ingestObsTmp.sql
 old_data
+/db_setup/liquibase-credentials.sh

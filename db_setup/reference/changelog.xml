@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <include file="createTable.sql" relativeToChangelogFile="true"/>
+
+    <changeSet id="reference-geohash-data" author="Uli Harder" runOnChange="true">
+        <delete tableName="geohash"/>
+        <loadData file="../../geohash/geohash_with_names.csv"
+                  relativeToChangelogFile="true"
+                  tableName="geohash"
+                  separator=","
+                  quotchar="&quot;"
+                  encoding="UTF-8">
+            <column header="lat" name="lat" type="NUMERIC"/>
+            <column header="lon" name="lon" type="NUMERIC"/>
+            <column header="geohash" name="geohash" type="STRING"/>
+            <column header="area" name="area" type="STRING"/>
+            <column header="region" name="region" type="STRING"/>
+            <column header="country" name="country" type="STRING"/>
+            <column header="olson_time_zone" name="olson_time_zone" type="STRING"/>
+            <column header="i" name="i" type="NUMERIC"/>
+            <column header="names" name="names" type="STRING"/>
+            <column header="lats" name="lats" type="NUMERIC"/>
+            <column header="lons" name="lons" type="NUMERIC"/>
+        </loadData>
+    </changeSet>
+</databaseChangeLog>
